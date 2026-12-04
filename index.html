@@ -79,11 +79,14 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .menu a{font-size:13px;line-height:16px;font-weight:300}
 
 /* ============ ABOUT ============ */
+.about{position:relative}
+.about__trail{position:absolute;inset:0;z-index:2;overflow:hidden;pointer-events:none}
+.about__trail img{position:absolute;left:0;top:0;border-radius:8px;object-fit:cover;opacity:0;pointer-events:none;user-select:none;-webkit-user-drag:none;will-change:transform,opacity}
 .about__top{position:relative;display:flex;justify-content:center;padding-top:51px}
 .about__word{position:absolute;left:50%;top:calc(51px + 63px);transform:translate(-50%,-50%)}
 .about__photo{position:relative;z-index:1;width:107px;height:126px;border-radius:8px;overflow:hidden;background:#2a2723}
 .about__photo img{width:100%;height:100%;object-fit:cover;object-position:50% 39%}
-.about__grid{display:grid;margin-top:83px}
+.about__grid{position:relative;z-index:3;display:grid;margin-top:83px}
 .about__title{font-size:24px;line-height:25px;font-weight:700;letter-spacing:-.06em;color:var(--beige)}
 .stats{margin-top:37px;max-width:160px}
 .stat{padding:22px 0 16px;border-bottom:1px solid rgba(214,201,182,.12)}
@@ -429,6 +432,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 
 <main>
   <section class="about" id="haqida" aria-labelledby="about-title">
+    <div class="about__trail" aria-hidden="true"></div>
     <div class="about__top" id="sof-stil">
       <span class="bigword about__word" aria-hidden="true">Sof stil</span>
       <div class="about__photo">
@@ -442,9 +446,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
       <div class="about__grid">
         <h2 class="about__title" id="about-title">Men — o'z ishimni sevadigan professional sartaroshman.</h2>
         <ul class="stats">
-          <li class="stat"><span class="stat__num">13<sup>+</sup></span><span class="stat__label">ko'p yillik professional tajriba</span></li>
-          <li class="stat"><span class="stat__num">99,99<sup>%</sup></span><span class="stat__label">Mamnun mijozlar</span></li>
-          <li class="stat"><span class="stat__num">50 000<sup>+</sup></span><span class="stat__label">Olingan sochlar</span></li>
+          <li class="stat"><span class="stat__num"><span class="count" data-to="13">13</span><sup>+</sup></span><span class="stat__label">ko'p yillik professional tajriba</span></li>
+          <li class="stat"><span class="stat__num"><span class="count" data-to="99.99" data-dec="2">99,99</span><sup>%</sup></span><span class="stat__label">Mamnun mijozlar</span></li>
+          <li class="stat"><span class="stat__num"><span class="count" data-to="50000">50 000</span><sup>+</sup></span><span class="stat__label">Olingan sochlar</span></li>
         </ul>
         <div class="about__text">
           <p>Mening ismim Azamat va men shunchaki soch turmagi bilan shug'ullanmayman — men uslub, kayfiyat va o'ziga ishonchni yarataman.</p>
@@ -462,42 +466,42 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
         <div class="svc is-open">
           <button class="svc__head" type="button" aria-expanded="true" aria-controls="svc-1"><span class="svc__num">01</span><span class="svc__name">Bolalar uchun soch turmagi</span><span class="svc__icon" aria-hidden="true"></span></button>
           <div class="svc__panel" id="svc-1"><div class="svc__inner"><div class="svc__body">
-            <div class="svc__img"><picture><source type="image/avif" srcset="assets/img/kid-500.avif 500w, assets/img/kid-1000.avif 1000w" sizes="(min-width:1200px) 526px, (min-width:768px) 353px, 202px"><img src="assets/img/kid-500.jpg" srcset="assets/img/kid-500.jpg 500w, assets/img/kid-1000.jpg 1000w" sizes="(min-width:1200px) 526px, (min-width:768px) 353px, 202px" width="526" height="276" alt="Bolalar uchun soch turmagi" loading="lazy" decoding="async"></picture></div>
+            <div class="svc__img"><picture><source type="image/avif" srcset="assets/services/s1.avif"><img src="assets/services/s1.jpg" width="520" height="270" alt="Bolalar uchun soch turmagi" loading="lazy" decoding="async"></picture></div>
             <div class="svc__text"><p>Yuz shakli, bosh shakli va soch tuzilishiga moslashtirilgan professional soch turmagi.</p><p>Klassik soch turmagi ozoda va ozoda ko'rinishni ta'kidlaydi, zamonaviy variantlar esa sizning individualligingizni ifoda etish va moda tendentsiyalariga amal qilish imkonini beradi.</p></div>
           </div></div></div>
         </div>
         <div class="svc">
           <button class="svc__head" type="button" aria-expanded="false" aria-controls="svc-2"><span class="svc__num">02</span><span class="svc__name">Erkaklar soch turmagi</span><span class="svc__icon" aria-hidden="true"></span></button>
           <div class="svc__panel" id="svc-2"><div class="svc__inner"><div class="svc__body">
-            <div class="svc__img"><picture><source type="image/avif" srcset="assets/img/glasses-480.avif 480w, assets/img/glasses-880.avif 880w" sizes="(min-width:1200px) 526px, (min-width:768px) 353px, 202px"><img src="assets/img/glasses-480.jpg" srcset="assets/img/glasses-480.jpg 480w, assets/img/glasses-880.jpg 880w" sizes="(min-width:1200px) 526px, (min-width:768px) 353px, 202px" width="526" height="276" alt="Erkaklar soch turmagi" loading="lazy" decoding="async"></picture></div>
+            <div class="svc__img"><picture><source type="image/avif" srcset="assets/services/s2.avif"><img src="assets/services/s2.jpg" width="520" height="270" alt="Erkaklar soch turmagi" loading="lazy" decoding="async"></picture></div>
             <div class="svc__text"><p>Klassik va zamonaviy erkaklar soch turmaklari — fade, crop, pompadour va boshqalar. Har bir soch turmagi yuz shakli va turmush tarzingizga mos tanlanadi.</p><p>Natijada siz har kuni oson parvarish qilinadigan, ozoda va ishonchli ko'rinishga ega bo'lasiz.</p></div>
           </div></div></div>
         </div>
         <div class="svc">
           <button class="svc__head" type="button" aria-expanded="false" aria-controls="svc-3"><span class="svc__num">03</span><span class="svc__name">Soqol va mo'ylovni shakllantirish</span><span class="svc__icon" aria-hidden="true"></span></button>
           <div class="svc__panel" id="svc-3"><div class="svc__inner"><div class="svc__body">
-            <div class="svc__img"><picture><source type="image/avif" srcset="assets/img/beard-480.avif 480w, assets/img/beard-880.avif 880w" sizes="(min-width:1200px) 526px, (min-width:768px) 353px, 202px"><img src="assets/img/beard-480.jpg" srcset="assets/img/beard-480.jpg 480w, assets/img/beard-880.jpg 880w" sizes="(min-width:1200px) 526px, (min-width:768px) 353px, 202px" width="526" height="276" alt="Soqolni shakllantirish" loading="lazy" decoding="async"></picture></div>
+            <div class="svc__img"><picture><source type="image/avif" srcset="assets/services/s3.avif"><img src="assets/services/s3.jpg" width="520" height="270" alt="Soqolni shakllantirish" loading="lazy" decoding="async"></picture></div>
             <div class="svc__text"><p>Soqol va mo'ylovga aniq shakl berish, konturlarni tekislash va uzunlikni to'g'rilash.</p><p>Issiq sochiq va parvarish vositalari terini tinchlantiradi, soqol esa yumshoq va ozoda ko'rinadi.</p></div>
           </div></div></div>
         </div>
         <div class="svc">
           <button class="svc__head" type="button" aria-expanded="false" aria-controls="svc-4"><span class="svc__num">04</span><span class="svc__name">Bosh massaji</span><span class="svc__icon" aria-hidden="true"></span></button>
           <div class="svc__panel" id="svc-4"><div class="svc__inner"><div class="svc__body">
-            <div class="svc__img"><picture><source type="image/avif" srcset="assets/img/hero-540.avif 540w, assets/img/hero-960.avif 960w" sizes="(min-width:1200px) 526px, (min-width:768px) 353px, 202px"><img src="assets/img/hero-540.jpg" srcset="assets/img/hero-540.jpg 540w, assets/img/hero-960.jpg 960w" sizes="(min-width:1200px) 526px, (min-width:768px) 353px, 202px" width="526" height="276" alt="Bosh massaji" loading="lazy" decoding="async" style="object-position:50% 30%"></picture></div>
+            <div class="svc__img"><picture><source type="image/avif" srcset="assets/services/s4.avif"><img src="assets/services/s4.jpg" width="520" height="270" alt="Bosh massaji" loading="lazy" decoding="async"></picture></div>
             <div class="svc__text"><p>Bosh massaji qon aylanishini yaxshilaydi, charchoq va stressni kamaytiradi.</p><p>Muolaja soch ildizlarini mustahkamlashga yordam beradi va to'liq dam olish hissini beradi.</p></div>
           </div></div></div>
         </div>
         <div class="svc">
           <button class="svc__head" type="button" aria-expanded="false" aria-controls="svc-5"><span class="svc__num">05</span><span class="svc__name">Bosh terisi va sochni parvarish qilish</span><span class="svc__icon" aria-hidden="true"></span></button>
           <div class="svc__panel" id="svc-5"><div class="svc__inner"><div class="svc__body">
-            <div class="svc__img"><picture><source type="image/avif" srcset="assets/img/blond-480.avif 480w, assets/img/blond-880.avif 880w" sizes="(min-width:1200px) 526px, (min-width:768px) 353px, 202px"><img src="assets/img/blond-480.jpg" srcset="assets/img/blond-480.jpg 480w, assets/img/blond-880.jpg 880w" sizes="(min-width:1200px) 526px, (min-width:768px) 353px, 202px" width="526" height="276" alt="Soch parvarishi" loading="lazy" decoding="async"></picture></div>
+            <div class="svc__img"><picture><source type="image/avif" srcset="assets/services/s5.avif"><img src="assets/services/s5.jpg" width="520" height="270" alt="Soch parvarishi" loading="lazy" decoding="async"></picture></div>
             <div class="svc__text"><p>Bosh terisini tozalash, namlantirish va soch turiga mos professional vositalar bilan parvarish.</p><p>Sochlar sog'lom, yaltiroq va turmaklashga oson bo'ladi.</p></div>
           </div></div></div>
         </div>
         <div class="svc">
           <button class="svc__head" type="button" aria-expanded="false" aria-controls="svc-6"><span class="svc__num">06</span><span class="svc__name">Yuzni tozalash (erkaklar kosmetologiyasi)</span><span class="svc__icon" aria-hidden="true"></span></button>
           <div class="svc__panel" id="svc-6"><div class="svc__inner"><div class="svc__body">
-            <div class="svc__img"><picture><source type="image/avif" srcset="assets/img/pompadour-480.avif 480w, assets/img/pompadour-880.avif 880w" sizes="(min-width:1200px) 526px, (min-width:768px) 353px, 202px"><img src="assets/img/pompadour-480.jpg" srcset="assets/img/pompadour-480.jpg 480w, assets/img/pompadour-880.jpg 880w" sizes="(min-width:1200px) 526px, (min-width:768px) 353px, 202px" width="526" height="276" alt="Yuzni tozalash" loading="lazy" decoding="async"></picture></div>
+            <div class="svc__img"><picture><source type="image/avif" srcset="assets/services/s6.avif"><img src="assets/services/s6.jpg" width="520" height="270" alt="Yuzni tozalash" loading="lazy" decoding="async"></picture></div>
             <div class="svc__text"><p>Erkaklar terisi uchun maxsus yuzni tozalash: qora nuqtalarni ketkazish, teri teshikchalarini tozalash va namlantirish.</p><p>Teri yangilanadi, yog'lilik kamayadi va yuz tetik ko'rinadi.</p></div>
           </div></div></div>
         </div>
@@ -528,6 +532,18 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
           <figure class="review is-active">
             <blockquote>Ajoyib sartaroshxona, men bu yerga deyarli bir yildan beri kelaman. Ular har xil soch turmagi qilishadi, lekin men har doim dizaynlarni so'rayman. Ular o'zlari dizaynni kesishlari mumkin yoki men xohlagan narsani qilishlari mumkin... Azamat juda yaxshi sartarosh; u dizayn yaratishi mumkin yoki men xohlagan narsani qila oladi...</blockquote>
             <figcaption>Rodion Nedoseikin</figcaption>
+          </figure>
+          <figure class="review">
+            <blockquote>Azamatga ancha yillardan beri sochimni oldiraman, boshqa joyga borish xayolimga ham kelmaydi. Qo'li yengil, nima kerakligini gapirmasam ham tushunadi. Fade'ni juda toza qiladi, 3 haftagacha shaklini yo'qotmaydi. Tavsiya qilaman 👍</blockquote>
+            <figcaption>Rustam</figcaption>
+          </figure>
+          <figure class="review">
+            <blockquote lang="ru">Стригусь у Азамата уже несколько лет, менять мастера не собираюсь. Всегда делает именно то, что просишь, и стрижка держит форму долго. Борода и усы тоже на высоте. В салоне чисто, атмосфера приятная. Рекомендую!</blockquote>
+            <figcaption>Sergey</figcaption>
+          </figure>
+          <figure class="review">
+            <blockquote>O'g'lim bilan birga boramiz. Bola odatda sochini oldirishga yurmaydi, lekin Azamat aka bilan darrov tillashib ketdi, hatto yig'lamadi 😄 Soqolimni ham shu yerda to'g'rilataman, juda chiroyli qiladi. Toza, jim, yaxshi muhit. Rahmat!</blockquote>
+            <figcaption>Ali</figcaption>
           </figure>
         </div>
         <div class="reviews__ctrl">
@@ -604,6 +620,42 @@ $('.counter__all').textContent=pad(rv.length);prev.addEventListener('click',()=>
 const links=$$('.nav a'),ids=links.map(a=>a.hash.slice(1));
 if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('is-active',a.hash==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
   ids.forEach(id=>{const el=d.getElementById(id);el&&io.observe(el)})}
+/* about: cursor image trail (only inside #haqida) */
+(()=>{
+/* Rasmlar chiqish masofasini o'zgartirish uchun: distance qiymatini o'zgartiring (px, kamroq = tez-tez chiqadi). */
+const TRAIL={distance:100,imageWidth:220,imageHeight:290,maxRotation:8,enterDuration:.35,holdDuration:.5,exitDuration:.8,poolSize:10};
+const IMAGES=['assets/about/card-0.jpg','assets/about/card-1.jpg','assets/about/card-2.jpg','assets/about/card-3.jpg','assets/about/card-4.jpg','assets/about/card-5.jpg'];
+const sec=d.getElementById('haqida'),layer=sec&&$('.about__trail',sec);
+if(!layer||matchMedia('(hover:none)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+IMAGES.forEach(src=>{const im=new Image();im.src=src});
+const pool=Array.from({length:TRAIL.poolSize},()=>{const im=d.createElement('img');im.alt='';im.setAttribute('aria-hidden','true');im.draggable=false;
+  im.width=TRAIL.imageWidth;im.height=TRAIL.imageHeight;im.style.width=TRAIL.imageWidth+'px';im.style.height=TRAIL.imageHeight+'px';layer.appendChild(im);return im});
+let active=false,lastX=0,lastY=0,hasLast=false,n=0,z=1,px=0,py=0,ticking=false;
+const T=TRAIL.enterDuration+TRAIL.holdDuration+TRAIL.exitDuration;
+const spawn=(x,y)=>{const im=pool[n%pool.length];im.getAnimations().forEach(a=>a.cancel());
+  im.src=IMAGES[n%IMAGES.length];n++;im.style.zIndex=++z;
+  const r=(Math.random()*2-1)*TRAIL.maxRotation,pos=`translate3d(${x-TRAIL.imageWidth/2}px,${y-TRAIL.imageHeight/2}px,0) rotate(${r}deg)`;
+  im.animate([
+    {opacity:0,transform:pos+' scale(.6)',offset:0,easing:'ease-out'},
+    {opacity:1,transform:pos+' scale(1)',offset:TRAIL.enterDuration/T},
+    {opacity:1,transform:pos+' scale(1)',offset:(TRAIL.enterDuration+TRAIL.holdDuration)/T,easing:'ease-in'},
+    {opacity:0,transform:pos+' scale(.9)',offset:1}],{duration:T*1000,fill:'none'})};
+const frame=()=>{ticking=false;if(!active)return;
+  if(!hasLast){lastX=px;lastY=py;hasLast=true;return}
+  if(Math.hypot(px-lastX,py-lastY)>=TRAIL.distance){spawn(px,py);lastX=px;lastY=py}};
+sec.addEventListener('mouseenter',e=>{active=true;hasLast=false});
+sec.addEventListener('mouseleave',()=>{active=false;hasLast=false});
+sec.addEventListener('mousemove',e=>{if(!active)return;const r=sec.getBoundingClientRect();px=e.clientX-r.left;py=e.clientY-r.top;
+  if(!ticking){ticking=true;requestAnimationFrame(frame)}});
+})();
+/* about: statistika 0 dan sanab chiqadi (ko'ringanda, bir marta) */
+(()=>{const els=$$('.count');if(!els.length||matchMedia('(prefers-reduced-motion:reduce)').matches||!('IntersectionObserver'in window))return;
+const DUR=2200,fmt=(v,dec)=>{const p=v.toFixed(dec).split('.');return p[0].replace(/\B(?=(\d{3})+(?!\d))/g,' ')+(p[1]?','+p[1]:'')};
+els.forEach(el=>{el.style.display='inline-block';el.style.minWidth=el.getBoundingClientRect().width+'px';el.textContent=fmt(0,+el.dataset.dec||0)});
+const run=el=>{const to=+el.dataset.to,dec=+el.dataset.dec||0,t0=performance.now();
+  const step=n=>{const k=Math.min(1,(n-t0)/DUR),e=1-Math.pow(1-k,3);el.textContent=fmt(to*e,dec);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);run(e.target)}}),{threshold:.6});
+els.forEach(el=>io.observe(el))})();
 $('#year').textContent=new Date().getFullYear();
 })();
 </script>
