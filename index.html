@@ -152,7 +152,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 
 /* ============ CONTACT ============ */
 .contact{position:relative;isolation:isolate;background:var(--beige);color:var(--ink);padding:36px 0 40px;overflow:hidden}
-.contact::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.2;mix-blend-mode:screen;background:url(assets/img/hair.jpg) center/cover no-repeat;background-image:image-set(url(assets/img/hair.avif) type("image/avif"),url(assets/img/hair.jpg) type("image/jpeg"))}
+.contact::before{content:"";position:absolute;inset:0;z-index:-1;background:url(assets/img/hair-bg.jpg) center/cover no-repeat;background-image:image-set(url(assets/img/hair-bg.avif) type("image/avif"),url(assets/img/hair-bg.jpg) type("image/jpeg"))}
 .contact__title{font-size:22px;line-height:24px;font-weight:700;letter-spacing:-.05em}
 .contact__grid{display:flex;flex-direction:column-reverse;gap:36px;margin-top:25px}
 .phone{display:inline-block;font-size:20px;line-height:1;font-weight:700;letter-spacing:-.05em;transition:opacity .2s}
@@ -627,25 +627,28 @@ const TRAIL={distance:100,imageWidth:220,imageHeight:290,maxRotation:8,enterDura
 const IMAGES=['assets/about/card-0.jpg','assets/about/card-1.jpg','assets/about/card-2.jpg','assets/about/card-3.jpg','assets/about/card-4.jpg','assets/about/card-5.jpg'];
 const sec=d.getElementById('haqida'),layer=sec&&$('.about__trail',sec);
 if(!layer||matchMedia('(hover:none)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-IMAGES.forEach(src=>{const im=new Image();im.src=src});
-const pool=Array.from({length:TRAIL.poolSize},()=>{const im=d.createElement('img');im.alt='';im.setAttribute('aria-hidden','true');im.draggable=false;
-  im.width=TRAIL.imageWidth;im.height=TRAIL.imageHeight;im.style.width=TRAIL.imageWidth+'px';im.style.height=TRAIL.imageHeight+'px';layer.appendChild(im);return im});
+/* each pooled <img> keeps one fixed src, so spawning never re-decodes an image (no jank) */
+const size=Math.ceil(TRAIL.poolSize/IMAGES.length)*IMAGES.length;
+const pool=Array.from({length:size},(_,k)=>{const im=d.createElement('img');im.alt='';im.setAttribute('aria-hidden','true');im.draggable=false;im.decoding='async';
+  im.width=TRAIL.imageWidth;im.height=TRAIL.imageHeight;im.style.width=TRAIL.imageWidth+'px';im.style.height=TRAIL.imageHeight+'px';
+  im.src=IMAGES[k%IMAGES.length];if(im.decode)im.decode().catch(()=>{});layer.appendChild(im);return im});
 let active=false,lastX=0,lastY=0,hasLast=false,n=0,z=1,px=0,py=0,ticking=false;
 const T=TRAIL.enterDuration+TRAIL.holdDuration+TRAIL.exitDuration;
 const spawn=(x,y)=>{const im=pool[n%pool.length];im.getAnimations().forEach(a=>a.cancel());
-  im.src=IMAGES[n%IMAGES.length];n++;im.style.zIndex=++z;
+  n++;im.style.zIndex=++z;
   const r=(Math.random()*2-1)*TRAIL.maxRotation,pos=`translate3d(${x-TRAIL.imageWidth/2}px,${y-TRAIL.imageHeight/2}px,0) rotate(${r}deg)`;
   im.animate([
     {opacity:0,transform:pos+' scale(.6)',offset:0,easing:'ease-out'},
     {opacity:1,transform:pos+' scale(1)',offset:TRAIL.enterDuration/T},
     {opacity:1,transform:pos+' scale(1)',offset:(TRAIL.enterDuration+TRAIL.holdDuration)/T,easing:'ease-in'},
     {opacity:0,transform:pos+' scale(.9)',offset:1}],{duration:T*1000,fill:'none'})};
-const frame=()=>{ticking=false;if(!active)return;
+let cx=0,cy=0;
+const frame=()=>{ticking=false;if(!active)return;const r=sec.getBoundingClientRect();px=cx-r.left;py=cy-r.top;
   if(!hasLast){lastX=px;lastY=py;hasLast=true;return}
   if(Math.hypot(px-lastX,py-lastY)>=TRAIL.distance){spawn(px,py);lastX=px;lastY=py}};
 sec.addEventListener('mouseenter',e=>{active=true;hasLast=false});
 sec.addEventListener('mouseleave',()=>{active=false;hasLast=false});
-sec.addEventListener('mousemove',e=>{if(!active)return;const r=sec.getBoundingClientRect();px=e.clientX-r.left;py=e.clientY-r.top;
+sec.addEventListener('mousemove',e=>{if(!active)return;cx=e.clientX;cy=e.clientY;
   if(!ticking){ticking=true;requestAnimationFrame(frame)}});
 })();
 /* about: statistika 0 dan sanab chiqadi (ko'ringanda, bir marta) */
