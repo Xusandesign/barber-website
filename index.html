@@ -661,9 +661,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.uno
 els.forEach(el=>io.observe(el))})();
 /* smooth wheel scrolling (desktop only). SMOOTH: 0.05 = juda yumshoq, 0.15 = tezroq */
 (()=>{const SMOOTH=.1;
-/* Safari: rAF is capped at 60fps while its native scroll runs at 120Hz and is already smooth, so keep native scrolling there */
-const safari=/^((?!chrome|chromium|crios|edg|opr|android|fxios).)*safari/i.test(navigator.userAgent);
-if(safari||matchMedia('(hover:none)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+if(matchMedia('(hover:none)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
 const root=d.documentElement;let target=0,cur=0,raf=0,last=0;
 const max=()=>root.scrollHeight-innerHeight;
 const stop=()=>{if(raf){cancelAnimationFrame(raf);raf=0;last=0;root.style.scrollBehavior=''}};
