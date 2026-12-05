@@ -25,7 +25,7 @@
 <link rel="apple-touch-icon" href="https://www.azabarbershop.duckdns.org/assets/img/apple-touch-icon.png">
 <link rel="icon"  href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='900' font-size='15' text-anchor='middle' fill='%23D6C9B6'%3EAG%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" type="image/avif" imagesrcset="assets/img/hero-540.avif 540w, assets/img/hero-960.avif 960w, assets/img/hero-1440.avif 1440w, assets/img/hero-1920.avif 1920w" imagesizes="100vw" fetchpriority="high">
+<link rel="preload" as="image" type="image/webp" imagesrcset="assets/img/hero-540.webp 540w, assets/img/hero-960.webp 960w, assets/img/hero-1440.webp 1440w, assets/img/hero-1920.webp 1920w" imagesizes="100vw" fetchpriority="high">
 <style>
 @font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/fonts/inter-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/fonts/inter-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
@@ -34,7 +34,7 @@
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-body{margin:0;background:var(--bg);color:var(--beige);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:16px;line-height:1.25;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--beige);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:16px;line-height:1.25;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:hidden;overflow-x:clip}
 h1,h2,h3,p,figure,blockquote,ul{margin:0;padding:0}
 ul{list-style:none}
 a{color:inherit;text-decoration:none}
@@ -152,7 +152,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 
 /* ============ CONTACT ============ */
 .contact{position:relative;isolation:isolate;background:var(--beige);color:var(--ink);padding:36px 0 40px;overflow:hidden}
-.contact::before{content:"";position:absolute;inset:0;z-index:-1;background:url(assets/img/hair-bg.jpg) center/cover no-repeat;background-image:image-set(url(assets/img/hair-bg.avif) type("image/avif"),url(assets/img/hair-bg.jpg) type("image/jpeg"))}
+.contact::before{content:"";position:absolute;inset:0;z-index:-1;background:url(assets/img/hair-bg.jpg) center/cover no-repeat;background-image:image-set(url(assets/img/hair-bg.webp) type("image/webp"),url(assets/img/hair-bg.jpg) type("image/jpeg"))}
 .contact__title{font-size:22px;line-height:24px;font-weight:700;letter-spacing:-.05em}
 .contact__grid{display:flex;flex-direction:column-reverse;gap:36px;margin-top:25px}
 .phone{display:inline-block;font-size:20px;line-height:1;font-weight:700;letter-spacing:-.05em;transition:opacity .2s}
@@ -388,7 +388,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 <header class="hero" id="bosh">
   <div class="hero__media">
     <picture>
-      <source type="image/avif" srcset="assets/img/hero-540.avif 540w, assets/img/hero-960.avif 960w, assets/img/hero-1440.avif 1440w, assets/img/hero-1920.avif 1920w" sizes="100vw">
+      <source type="image/webp" srcset="assets/img/hero-540.webp 540w, assets/img/hero-960.webp 960w, assets/img/hero-1440.webp 1440w, assets/img/hero-1920.webp 1920w" sizes="100vw">
       <img src="assets/img/hero-960.jpg" srcset="assets/img/hero-540.jpg 540w, assets/img/hero-960.jpg 960w, assets/img/hero-1440.jpg 1440w, assets/img/hero-1920.jpg 1920w" sizes="100vw" width="960" height="1280" alt="Azamat Gafurjanov mijozning sochini olmoqda" fetchpriority="high" decoding="async">
     </picture>
     <div class="hero__shade" aria-hidden="true"></div>
@@ -437,7 +437,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
       <span class="bigword about__word" aria-hidden="true">Sof stil</span>
       <div class="about__photo">
         <picture>
-          <source type="image/avif" srcset="assets/img/about-300.avif 300w, assets/img/about-576.avif 576w" sizes="(min-width:1200px) 363px, (min-width:768px) 200px, 136px">
+          <source type="image/webp" srcset="assets/img/about-300.webp 300w, assets/img/about-576.webp 576w" sizes="(min-width:1200px) 363px, (min-width:768px) 200px, 136px">
           <img src="assets/img/about-300.jpg" srcset="assets/img/about-300.jpg 300w, assets/img/about-576.jpg 576w" sizes="(min-width:1200px) 363px, (min-width:768px) 200px, 136px" width="363" height="431" alt="Azamat ish jarayonida" loading="lazy" decoding="async">
         </picture>
       </div>
@@ -466,42 +466,42 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
         <div class="svc is-open">
           <button class="svc__head" type="button" aria-expanded="true" aria-controls="svc-1"><span class="svc__num">01</span><span class="svc__name">Bolalar uchun soch turmagi</span><span class="svc__icon" aria-hidden="true"></span></button>
           <div class="svc__panel" id="svc-1"><div class="svc__inner"><div class="svc__body">
-            <div class="svc__img"><picture><source type="image/avif" srcset="assets/services/s1.avif"><img src="assets/services/s1.jpg" width="520" height="270" alt="Bolalar uchun soch turmagi" loading="lazy" decoding="async"></picture></div>
+            <div class="svc__img"><picture><source type="image/webp" srcset="assets/services/s1.webp"><img src="assets/services/s1.jpg" width="520" height="270" alt="Bolalar uchun soch turmagi" loading="lazy" decoding="async"></picture></div>
             <div class="svc__text"><p>Yuz shakli, bosh shakli va soch tuzilishiga moslashtirilgan professional soch turmagi.</p><p>Klassik soch turmagi ozoda va ozoda ko'rinishni ta'kidlaydi, zamonaviy variantlar esa sizning individualligingizni ifoda etish va moda tendentsiyalariga amal qilish imkonini beradi.</p></div>
           </div></div></div>
         </div>
         <div class="svc">
           <button class="svc__head" type="button" aria-expanded="false" aria-controls="svc-2"><span class="svc__num">02</span><span class="svc__name">Erkaklar soch turmagi</span><span class="svc__icon" aria-hidden="true"></span></button>
           <div class="svc__panel" id="svc-2"><div class="svc__inner"><div class="svc__body">
-            <div class="svc__img"><picture><source type="image/avif" srcset="assets/services/s2.avif"><img src="assets/services/s2.jpg" width="520" height="270" alt="Erkaklar soch turmagi" loading="lazy" decoding="async"></picture></div>
+            <div class="svc__img"><picture><source type="image/webp" srcset="assets/services/s2.webp"><img src="assets/services/s2.jpg" width="520" height="270" alt="Erkaklar soch turmagi" loading="lazy" decoding="async"></picture></div>
             <div class="svc__text"><p>Klassik va zamonaviy erkaklar soch turmaklari — fade, crop, pompadour va boshqalar. Har bir soch turmagi yuz shakli va turmush tarzingizga mos tanlanadi.</p><p>Natijada siz har kuni oson parvarish qilinadigan, ozoda va ishonchli ko'rinishga ega bo'lasiz.</p></div>
           </div></div></div>
         </div>
         <div class="svc">
           <button class="svc__head" type="button" aria-expanded="false" aria-controls="svc-3"><span class="svc__num">03</span><span class="svc__name">Soqol va mo'ylovni shakllantirish</span><span class="svc__icon" aria-hidden="true"></span></button>
           <div class="svc__panel" id="svc-3"><div class="svc__inner"><div class="svc__body">
-            <div class="svc__img"><picture><source type="image/avif" srcset="assets/services/s3.avif"><img src="assets/services/s3.jpg" width="520" height="270" alt="Soqolni shakllantirish" loading="lazy" decoding="async"></picture></div>
+            <div class="svc__img"><picture><source type="image/webp" srcset="assets/services/s3.webp"><img src="assets/services/s3.jpg" width="520" height="270" alt="Soqolni shakllantirish" loading="lazy" decoding="async"></picture></div>
             <div class="svc__text"><p>Soqol va mo'ylovga aniq shakl berish, konturlarni tekislash va uzunlikni to'g'rilash.</p><p>Issiq sochiq va parvarish vositalari terini tinchlantiradi, soqol esa yumshoq va ozoda ko'rinadi.</p></div>
           </div></div></div>
         </div>
         <div class="svc">
           <button class="svc__head" type="button" aria-expanded="false" aria-controls="svc-4"><span class="svc__num">04</span><span class="svc__name">Bosh massaji</span><span class="svc__icon" aria-hidden="true"></span></button>
           <div class="svc__panel" id="svc-4"><div class="svc__inner"><div class="svc__body">
-            <div class="svc__img"><picture><source type="image/avif" srcset="assets/services/s4.avif"><img src="assets/services/s4.jpg" width="520" height="270" alt="Bosh massaji" loading="lazy" decoding="async"></picture></div>
+            <div class="svc__img"><picture><source type="image/webp" srcset="assets/services/s4.webp"><img src="assets/services/s4.jpg" width="520" height="270" alt="Bosh massaji" loading="lazy" decoding="async"></picture></div>
             <div class="svc__text"><p>Bosh massaji qon aylanishini yaxshilaydi, charchoq va stressni kamaytiradi.</p><p>Muolaja soch ildizlarini mustahkamlashga yordam beradi va to'liq dam olish hissini beradi.</p></div>
           </div></div></div>
         </div>
         <div class="svc">
           <button class="svc__head" type="button" aria-expanded="false" aria-controls="svc-5"><span class="svc__num">05</span><span class="svc__name">Bosh terisi va sochni parvarish qilish</span><span class="svc__icon" aria-hidden="true"></span></button>
           <div class="svc__panel" id="svc-5"><div class="svc__inner"><div class="svc__body">
-            <div class="svc__img"><picture><source type="image/avif" srcset="assets/services/s5.avif"><img src="assets/services/s5.jpg" width="520" height="270" alt="Soch parvarishi" loading="lazy" decoding="async"></picture></div>
+            <div class="svc__img"><picture><source type="image/webp" srcset="assets/services/s5.webp"><img src="assets/services/s5.jpg" width="520" height="270" alt="Soch parvarishi" loading="lazy" decoding="async"></picture></div>
             <div class="svc__text"><p>Bosh terisini tozalash, namlantirish va soch turiga mos professional vositalar bilan parvarish.</p><p>Sochlar sog'lom, yaltiroq va turmaklashga oson bo'ladi.</p></div>
           </div></div></div>
         </div>
         <div class="svc">
           <button class="svc__head" type="button" aria-expanded="false" aria-controls="svc-6"><span class="svc__num">06</span><span class="svc__name">Yuzni tozalash (erkaklar kosmetologiyasi)</span><span class="svc__icon" aria-hidden="true"></span></button>
           <div class="svc__panel" id="svc-6"><div class="svc__inner"><div class="svc__body">
-            <div class="svc__img"><picture><source type="image/avif" srcset="assets/services/s6.avif"><img src="assets/services/s6.jpg" width="520" height="270" alt="Yuzni tozalash" loading="lazy" decoding="async"></picture></div>
+            <div class="svc__img"><picture><source type="image/webp" srcset="assets/services/s6.webp"><img src="assets/services/s6.jpg" width="520" height="270" alt="Yuzni tozalash" loading="lazy" decoding="async"></picture></div>
             <div class="svc__text"><p>Erkaklar terisi uchun maxsus yuzni tozalash: qora nuqtalarni ketkazish, teri teshikchalarini tozalash va namlantirish.</p><p>Teri yangilanadi, yog'lilik kamayadi va yuz tetik ko'rinadi.</p></div>
           </div></div></div>
         </div>
@@ -513,12 +513,12 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     <div class="wrap">
       <div class="gallery__grid">
         <span class="bigword gallery__word" aria-hidden="true">Galereya</span>
-        <figure class="gallery__item"><picture><source type="image/avif" srcset="assets/img/glasses-480.avif 480w, assets/img/glasses-880.avif 880w" sizes="(min-width:1200px) 31vw, (min-width:768px) 46vw, (min-width:480px) 343px, 90vw"><img src="assets/img/glasses-480.jpg" srcset="assets/img/glasses-480.jpg 480w, assets/img/glasses-880.jpg 880w" sizes="(min-width:1200px) 31vw, (min-width:768px) 46vw, (min-width:480px) 343px, 90vw" width="440" height="359" alt="Fade soch turmagi va soqol" loading="lazy" decoding="async" style="object-position:50% 0"></picture></figure>
-        <figure class="gallery__item"><picture><source type="image/avif" srcset="assets/img/blond-480.avif 480w, assets/img/blond-880.avif 880w" sizes="(min-width:1200px) 31vw, (min-width:768px) 46vw, (min-width:480px) 343px, 90vw"><img src="assets/img/blond-480.jpg" srcset="assets/img/blond-480.jpg 480w, assets/img/blond-880.jpg 880w" sizes="(min-width:1200px) 31vw, (min-width:768px) 46vw, (min-width:480px) 343px, 90vw" width="440" height="359" alt="Oqartirilgan soch bilan crop turmagi" loading="lazy" decoding="async" style="object-position:50% 100%"></picture></figure>
-        <figure class="gallery__item"><picture><source type="image/avif" srcset="assets/img/beard-480.avif 480w, assets/img/beard-880.avif 880w" sizes="(min-width:1200px) 31vw, (min-width:768px) 46vw, (min-width:480px) 343px, 90vw"><img src="assets/img/beard-480.jpg" srcset="assets/img/beard-480.jpg 480w, assets/img/beard-880.jpg 880w" sizes="(min-width:1200px) 31vw, (min-width:768px) 46vw, (min-width:480px) 343px, 90vw" width="440" height="359" alt="Soqol shakllantirish" loading="lazy" decoding="async"></picture></figure>
-        <figure class="gallery__item"><picture><source type="image/avif" srcset="assets/img/pompadour-480.avif 480w, assets/img/pompadour-880.avif 880w" sizes="(min-width:1200px) 31vw, (min-width:768px) 46vw, (min-width:480px) 343px, 90vw"><img src="assets/img/pompadour-480.jpg" srcset="assets/img/pompadour-480.jpg 480w, assets/img/pompadour-880.jpg 880w" sizes="(min-width:1200px) 31vw, (min-width:768px) 46vw, (min-width:480px) 343px, 90vw" width="440" height="359" alt="Pompadour soch turmagi" loading="lazy" decoding="async"></picture></figure>
-        <figure class="gallery__item"><picture><source type="image/avif" srcset="assets/img/design1-480.avif 480w, assets/img/design1-880.avif 880w" sizes="(min-width:1200px) 31vw, 46vw"><img src="assets/img/design1-480.jpg" srcset="assets/img/design1-480.jpg 480w, assets/img/design1-880.jpg 880w" sizes="(min-width:1200px) 31vw, 46vw" width="440" height="359" alt="Naqshli bolalar soch turmagi" loading="lazy" decoding="async" style="object-position:50% 20%"></picture></figure>
-        <figure class="gallery__item"><picture><source type="image/avif" srcset="assets/img/design2-480.avif 480w, assets/img/design2-880.avif 880w" sizes="(min-width:1200px) 31vw, 46vw"><img src="assets/img/design2-480.jpg" srcset="assets/img/design2-480.jpg 480w, assets/img/design2-880.jpg 880w" sizes="(min-width:1200px) 31vw, 46vw" width="440" height="359" alt="Naqshli soch turmagi" loading="lazy" decoding="async"></picture></figure>
+        <figure class="gallery__item"><picture><source type="image/webp" srcset="assets/img/glasses-480.webp 480w, assets/img/glasses-880.webp 880w" sizes="(min-width:1200px) 31vw, (min-width:768px) 46vw, (min-width:480px) 343px, 90vw"><img src="assets/img/glasses-480.jpg" srcset="assets/img/glasses-480.jpg 480w, assets/img/glasses-880.jpg 880w" sizes="(min-width:1200px) 31vw, (min-width:768px) 46vw, (min-width:480px) 343px, 90vw" width="440" height="359" alt="Fade soch turmagi va soqol" loading="lazy" decoding="async" style="object-position:50% 0"></picture></figure>
+        <figure class="gallery__item"><picture><source type="image/webp" srcset="assets/img/blond-480.webp 480w, assets/img/blond-880.webp 880w" sizes="(min-width:1200px) 31vw, (min-width:768px) 46vw, (min-width:480px) 343px, 90vw"><img src="assets/img/blond-480.jpg" srcset="assets/img/blond-480.jpg 480w, assets/img/blond-880.jpg 880w" sizes="(min-width:1200px) 31vw, (min-width:768px) 46vw, (min-width:480px) 343px, 90vw" width="440" height="359" alt="Oqartirilgan soch bilan crop turmagi" loading="lazy" decoding="async" style="object-position:50% 100%"></picture></figure>
+        <figure class="gallery__item"><picture><source type="image/webp" srcset="assets/img/beard-480.webp 480w, assets/img/beard-880.webp 880w" sizes="(min-width:1200px) 31vw, (min-width:768px) 46vw, (min-width:480px) 343px, 90vw"><img src="assets/img/beard-480.jpg" srcset="assets/img/beard-480.jpg 480w, assets/img/beard-880.jpg 880w" sizes="(min-width:1200px) 31vw, (min-width:768px) 46vw, (min-width:480px) 343px, 90vw" width="440" height="359" alt="Soqol shakllantirish" loading="lazy" decoding="async"></picture></figure>
+        <figure class="gallery__item"><picture><source type="image/webp" srcset="assets/img/pompadour-480.webp 480w, assets/img/pompadour-880.webp 880w" sizes="(min-width:1200px) 31vw, (min-width:768px) 46vw, (min-width:480px) 343px, 90vw"><img src="assets/img/pompadour-480.jpg" srcset="assets/img/pompadour-480.jpg 480w, assets/img/pompadour-880.jpg 880w" sizes="(min-width:1200px) 31vw, (min-width:768px) 46vw, (min-width:480px) 343px, 90vw" width="440" height="359" alt="Pompadour soch turmagi" loading="lazy" decoding="async"></picture></figure>
+        <figure class="gallery__item"><picture><source type="image/webp" srcset="assets/img/design1-480.webp 480w, assets/img/design1-880.webp 880w" sizes="(min-width:1200px) 31vw, 46vw"><img src="assets/img/design1-480.jpg" srcset="assets/img/design1-480.jpg 480w, assets/img/design1-880.jpg 880w" sizes="(min-width:1200px) 31vw, 46vw" width="440" height="359" alt="Naqshli bolalar soch turmagi" loading="lazy" decoding="async" style="object-position:50% 20%"></picture></figure>
+        <figure class="gallery__item"><picture><source type="image/webp" srcset="assets/img/design2-480.webp 480w, assets/img/design2-880.webp 880w" sizes="(min-width:1200px) 31vw, 46vw"><img src="assets/img/design2-480.jpg" srcset="assets/img/design2-480.jpg 480w, assets/img/design2-880.jpg 880w" sizes="(min-width:1200px) 31vw, 46vw" width="440" height="359" alt="Naqshli soch turmagi" loading="lazy" decoding="async"></picture></figure>
       </div>
     </div>
   </section>
@@ -661,7 +661,9 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.uno
 els.forEach(el=>io.observe(el))})();
 /* smooth wheel scrolling (desktop only). SMOOTH: 0.05 = juda yumshoq, 0.15 = tezroq */
 (()=>{const SMOOTH=.1;
-if(matchMedia('(hover:none)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+/* Safari: rAF is capped at 60fps while its native scroll runs at 120Hz and is already smooth, so keep native scrolling there */
+const safari=/^((?!chrome|chromium|crios|edg|opr|android|fxios).)*safari/i.test(navigator.userAgent);
+if(safari||matchMedia('(hover:none)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
 const root=d.documentElement;let target=0,cur=0,raf=0,last=0;
 const max=()=>root.scrollHeight-innerHeight;
 const stop=()=>{if(raf){cancelAnimationFrame(raf);raf=0;last=0;root.style.scrollBehavior=''}};
